@@ -13,21 +13,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
-        uses: actions/checkout@master
+        uses: actions/checkout@v7
 
 
       - name: Get tag name
-        uses: olegtarasov/get-tag@v1
+        uses: olegtarasov/get-tag@v2
         id: tagName
-
-      - name: Set up Go 1.14
-        uses: actions/setup-go@v1
-        with:
-          go-version: 1.14
-        id: go
-
-      - name: Go dependencies
-        run: go get 'golang.org/x/crypto/chacha20poly1305'
 
       - name: integration test distribution
         run: make check
@@ -39,27 +30,10 @@ jobs:
 
       - name: Create Release
         id: create_release
-        uses: actions/create-release@v1
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }} # This token is provided by Actions, you do not need to create your own token
+        uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ github.ref }}
           release_name: portable8439 ${{ github.ref }}
-          body: |
-            Changes in this Release
-            - First Change
-            - Second Change
-          draft: false
-          prerelease: false
+          files: portable8439-${{ steps.tagName.outputs.tag }}.zip
+          draft: true
 
-      - name: Upload Release Asset
-        id: upload-release-asset 
-        uses: actions/upload-release-asset@v1.0.1
-      
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        with:
-          upload_url: ${{ steps.create_release.outputs.upload_url }} 
-          asset_path: ./dist.zip
-          asset_name: portable8439-${{ steps.tagName.outputs.tag }}.zip
-          asset_content_type: application/zip
