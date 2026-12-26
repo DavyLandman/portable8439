@@ -101,7 +101,7 @@ size_t portable_chacha20_poly1305_decrypt(
     const uint8_t *restrict cipher_text,
     size_t cipher_text_size
 ) {
-    if (cipher_text_size <= RFC_8439_TAG_SIZE) {
+    if (cipher_text_size < RFC_8439_TAG_SIZE) {
         return -1;
     }
     // first we calculate the mac and see if it lines up, only then do we decrypt
