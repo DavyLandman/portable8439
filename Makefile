@@ -54,6 +54,8 @@ $(TSTDIR)/algamized-test: test/algamized-test.go | $(BLDDIR)/$(PROJ).c
 release: $(BLDDIR)/$(PROJ)-$(VERSION).zip
 
 $(BLDDIR)/$(PROJ)-$(VERSION).zip: all
+	rm -f $(BLDDIR)/*.a $(BLDDIR)/*.o $(BLDDIR)/*.so $(BLDDIR)/*.zip
+	rm -rf $(BLDDIR)/test/
 	cp -a $(BLDDIR) $(PROJ)-$(VERSION)
 	cp LICENSE $(PROJ)-$(VERSION)
 	cp README.md $(PROJ)-$(VERSION)

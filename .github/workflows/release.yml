@@ -32,8 +32,9 @@ jobs:
         id: create_release
         uses: softprops/action-gh-release@v3
         with:
-          tag_name: ${{ github.ref }}
-          release_name: portable8439 ${{ github.ref }}
-          files: portable8439-${{ steps.tagName.outputs.tag }}.zip
+          name: portable8439 ${{ github.ref }}
+          files: dist/portable8439-${{ steps.tagName.outputs.tag }}.zip
           draft: true
+          fail_on_unmatched_files: true
+          generate_release_notes: true
 
