@@ -87,6 +87,9 @@ size_t portable_chacha20_poly1305_encrypt(
     if (OVERLAPPING(plain_text, plain_text_size, cipher_text, new_size)) {
         return -1;
     }
+    if (ad == NULL && ad_size > 0) {
+        return -1;
+    }
     chacha20_xor_stream(cipher_text, plain_text, plain_text_size, key, nonce, 1);
     poly1305_calculate_mac(cipher_text + plain_text_size, cipher_text, plain_text_size, key, nonce, ad, ad_size);
     return new_size;
@@ -102,6 +105,9 @@ size_t portable_chacha20_poly1305_decrypt(
     size_t cipher_text_size
 ) {
     if (cipher_text_size < RFC_8439_TAG_SIZE) {
+        return -1;
+    }
+    if (ad == NULL && ad_size > 0) {
         return -1;
     }
     // first we calculate the mac and see if it lines up, only then do we decrypt
